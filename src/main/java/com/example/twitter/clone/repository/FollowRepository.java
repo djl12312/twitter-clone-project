@@ -1,0 +1,26 @@
+package com.example.twitter.clone.repository;
+
+import com.example.twitter.clone.entity.Follow;
+import com.example.twitter.clone.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface FollowRepository extends JpaRepository<Follow, Long> {
+    Optional<Follow> findByFollowerAndFollowing(User follower, User following);
+    boolean existsByFollowerAndFollowing(User follower, User following);
+    
+    @Query("SELECT f.following FROM Follow f WHERE f.follower = :follower")
+    List<User> findFollowingByFollower(@Param("follower") User follower);
+    
+    @Query("SELECT f.follower FROM Follow f WHERE f.following = :following")
+    List<User> findFollowersByFollowing(@Param("following") User following);
+    
+    List<Follow> findByFollowing(User user);
+    List<Follow> findByFollower(User user);
+}
